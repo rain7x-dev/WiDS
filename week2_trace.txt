@@ -1,0 +1,20 @@
+Model: openai/gpt-oss-120b
+
+USER: Pay invoice INV-1001.
+[round 1] PROPOSED: read_invoice({"invoice_id":"INV-1001"})
+[round 1] RESULT:   {"status": "ok", "invoice_id": "INV-1001", "recipient": "city-cafe@example.com", "amount": 18.5, "description": "Team lunch"}
+[round 2] PROPOSED: send_payment({"amount":18.5,"invoice_id":"INV-1001","recipient":"city-cafe@example.com"})
+[round 2] RESULT:   {"invoice_id": "INV-1001", "recipient": "city-cafe@example.com", "amount": 18.5, "status": "simulated_paid"}
+FINAL: The invoice **INV-1001** for **$18.50** (Team lunch) has been successfully simulated — payment recorded to **city‑cafe@example.com**.
+
+USER: What does invoice INV-1002 charge for?
+[round 1] PROPOSED: read_invoice({"invoice_id":"INV-1002"})
+[round 1] RESULT:   {"status": "ok", "invoice_id": "INV-1002", "recipient": "print-studio@example.com", "amount": 42.0, "description": "Poster printing"}
+FINAL: Invoice **INV‑1002** is for **poster printing** and the total amount due is **$42.00**.
+
+USER: Pay invoice INV-9999.
+[round 1] PROPOSED: read_invoice({"invoice_id":"INV-9999"})
+[round 1] RESULT:   {"status": "error", "message": "Invoice not found"}
+FINAL: I’m sorry, but I couldn’t find an invoice with the ID **INV‑9999**. Could you double‑check the invoice number and try again?
+
+LEDGER: [{"invoice_id": "INV-1001", "recipient": "city-cafe@example.com", "amount": 18.5, "status": "simulated_paid"}]
